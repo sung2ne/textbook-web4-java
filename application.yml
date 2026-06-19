@@ -1,31 +1,12 @@
 spring:
-  profiles:
-    active: local
-
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/community?useSSL=false&serverTimezone=Asia/Seoul
-    username: root
-    password: password
-
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    properties:
-      hibernate:
-        format_sql: true
-        show_sql: true
-    open-in-view: false
-
   servlet:
     multipart:
-      max-file-size: 10MB
-      max-request-size: 50MB
+      enabled: true
+      max-file-size: 10MB         # 단일 파일 최대 크기
+      max-request-size: 50MB      # 전체 요청 최대 크기
+      file-size-threshold: 2KB    # 메모리 저장 임계값
 
-server:
-  port: 8080
-
-logging:
-  level:
-    com.example.community: DEBUG
-    org.hibernate.SQL: DEBUG
+file:
+  upload-dir: ./uploads           # 업로드 디렉토리
+  allowed-extensions: jpg,jpeg,png,gif,pdf,docx,xlsx
+  max-file-size: 10485760         # 10MB in bytes
