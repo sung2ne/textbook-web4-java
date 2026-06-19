@@ -1,12 +1,15 @@
-spring:
-  servlet:
-    multipart:
-      enabled: true
-      max-file-size: 10MB         # 단일 파일 최대 크기
-      max-request-size: 50MB      # 전체 요청 최대 크기
-      file-size-threshold: 2KB    # 메모리 저장 임계값
+springdoc:
+  swagger-ui:
+    # UI 설정
+    operations-sorter: method      # 메서드별 정렬
+    tags-sorter: alpha             # 태그 알파벳 정렬
+    doc-expansion: none            # 기본 접힘 상태
+    default-models-expand-depth: 3 # 모델 확장 깊이
+    display-request-duration: true # 요청 시간 표시
+    filter: true                   # 필터 활성화
+    show-extensions: true          # 확장 표시
+    try-it-out-enabled: true       # Try it out 기본 활성화
 
-file:
-  upload-dir: ./uploads           # 업로드 디렉토리
-  allowed-extensions: jpg,jpeg,png,gif,pdf,docx,xlsx
-  max-file-size: 10485760         # 10MB in bytes
+    # 테마
+    # syntaxHighlight:
+    #   theme: monokai
