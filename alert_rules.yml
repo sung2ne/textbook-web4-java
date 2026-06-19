@@ -1,0 +1,28 @@
+groups:
+  - name: jvm-alerts
+    rules:
+      - alert: HighHeapUsage
+        expr: jvm_memory_used_bytes{area="heap"} / jvm_memory_max_bytes{area="heap"} > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "힙 메모리 85% 초과"
+          description: "{{ $labels.instance }}의 힙 사용량이 {{ $value | humanizePercentage }}입니다."
+
+      - alert: HighGCTime
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GC 시간 증가"
+          description: "최근 5분간 GC 시간이 {{ $value }}초입니다."
+
+      - alert: TooManyOpenFiles
+        expr: process_files_open_files / process_files_max_files > 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "파일 핸들 80% 초과"
