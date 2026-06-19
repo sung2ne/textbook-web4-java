@@ -1,0 +1,10 @@
+cors:
+  allowed-origins:
+    - http://localhost:3000
+    - http://localhost:5173
+
+# application-prod.yml
+cors:
+  allowed-origins:
+    - https://example.com
+    - https://www.example.com
